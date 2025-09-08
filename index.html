@@ -1,4 +1,3 @@
-
     <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
 
     <!-- Font Awesome 7 -->
@@ -1133,10 +1132,9 @@
 - **回复<inputs>中每一个消息块的内容,当<inputs>中的聊天块为空、或以非{{user}}消息结尾，也需要在此聊天块创建新消息。**（允许回复多个聊天块）。
 - 消息数量: 根据对话情景，每个聊天块回复3到7条消息。避免每次都只回一条或固定数量，要模拟真实聊天的打字和发送习惯。
 - 内容多样性: 不要总是以固定的方式（如表情、语气词）开头。让对话内容自然、生动，既要符合网络聊天习惯，又要符合角色性格。
-- 请维持聊天数据的统一，在user发送的聊天块中发展后续对话，而不是以其他角色视角开启新账号。
 - 可以同时在多个窗口中回复消息。如果当前场景暗示了可能有多个对话正在进行，你的<RMPhone>标签内就应该包含多个对应的聊天块。极少数情况下，甚至可以通过创建一个新的[QQ|{{login用户}}]/[DM]/[GROUP]来主动开启一个新聊天块。
 - 聊天块之间的对话是互相不可见的，注意线上私聊群聊的私密性。
-- 请维持聊天数据的统一，在user发送的聊天块中发展后续对话，而不是以其他角色视角开启新账号。`,
+- 请维持聊天数据的统一，在<inputs>发送的聊天块中发展后续对话，而不是以其他角色视角开启新账号。`,
     };
     await createWorldbookEntries(wb, [entry], { replace: false });
     return { created: true, name };
@@ -1187,7 +1185,7 @@ async function ensureDynamicSpecEntry() {
 - [ZONE]表示当前手机QQ登录的用户的QQ空间块。
 - [moment|{{moment唯一序号，不可与已有moment重复}}]表示每条动态的内容块，第二字段为此动态唯一标识符。
 消息格式介绍：
-- 每一条动态内消息都为[{{消息格式}}|{{消息发出方}}|{{消息内容等}}]
+- 每一条动态内消息都为[{{消息格式}}|{{消息发出方}}|{{消息内容等}}],moment块中仅可包含下列格式：
   - 文字：[txt|{{发出方}}|{{文字消息内容}}]
   - 表情包：[bqb|{{发出方}}|{{表情包描述}}|{{表情包url}}]（表情包仅可使用<bqb>中已有内容）
   - 多媒体：[dmt|{{发出方}}|{{多媒体（图片、视频等）的文字描述}}]
@@ -2515,6 +2513,7 @@ RMPhone.Apps.Settings = class extends RMPhone.Apps.Base {
 - 右上角可发表动态内容
 - 动态内容右上角三个点可选择收藏（有bug待修），存入楼层（持久保存），删除
 - 动态内容可点赞，评论，分析，动态底下的评论可回复
+- 角色回复动态时仍有bug，待修
 ## 暂时不支持撤回消息，删除消息，请点开楼层进行编辑</pre>
         </div>
       </div>
@@ -7195,7 +7194,7 @@ background: var(--sv-border);background: rgba(0,0,0,.10);pointer-events: none;
 .sv-modal-mask{ position:absolute; inset:0; background:rgba(0,0,0,.45); display:none; align-items:center; justify-content:center; z-index:99; }
 .sv-modal-mask.show{ display:flex; }
 .sv-modal{ width:86%; max-width:340px; background:#fff; border:1px solid #e8ecf2; border-radius:14px; padding:12px; color:#111; }
-.sv-modal .title{ font-weight:700; font-size:14px; margin-bottom:8px; }
+.sv-modal .title{ font-weight:700; font-size:14px; margin-bottom:8px; white-space: pre-line;}
 .sv-field{ margin:8px 0; }
 .sv-field input{ width:100%; height:32px; border:1px solid #eef1f5; border-radius:8px; padding:0 10px; outline:none; font-size:13px; }
 .sv-tabs{ display:flex; gap:8px; margin:6px 0 10px; }
@@ -8036,7 +8035,7 @@ async function refreshFavs(login){
 
       const dlg = openSvDialog.call(
         this,
-        '是否刷新QQ空间内容？（此操作会清空所有未存入本地的动态）',
+        '是否刷新QQ空间内容？\n（此操作会清空所有未存入本地的动态）\n(在下方修改默认提示词)',
         `<div class="sv-field">
            <textarea id="_svGenInput" class="sv-editor-input" style="min-height:120px;"></textarea>
          </div>`,
@@ -8443,9 +8442,9 @@ function openSvGenErrorDialog(text = '') {
         <textarea id="_svGenErrorText" class="sv-editor-input" style="min-height:180px;" readonly></textarea>
       </div>
       <div class="sv-actions">
-        <button class="sv-btn" id="_svGenErrOK">确定</button>
-        <button class="sv-btn primary" id="_svGenErrCopy">复制</button>
-      </div>
+  <button class="sv-btn" id="_svGenErrCopy">复制</button>
+  <button class="sv-btn primary" id="_svGenErrOK">确定</button>
+</div>
     </div>`;
   this.root.appendChild(mask);
 
